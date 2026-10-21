@@ -44,21 +44,3 @@ class Porpoise(Hydrophone):
         date_string = name[0]
         date = super().get_name_datetime(date_string)
         return date
-
-    # def get_new_name(self, filename, new_date):
-    #     """
-    #     Replace the datetime with the appropriate one
-    #
-    #     Parameters
-    #     ----------
-    #     filename : string
-    #         File name (not path) of the file
-    #     new_date : datetime object
-    #         New datetime to be replaced in the filename
-    #     """
-    #     old_date = self.get_name_datetime(filename)
-    #     old_date_name = datetime.strftime(old_date, "%Y%m%dT%H%M%S")
-    #     new_date_name = datetime.strftime(new_date, "%Y%m%dT%H%M%S")
-    #     new_filename = filename.replace(old_date_name, new_date_name)
-    #
-    #     return new_filename
