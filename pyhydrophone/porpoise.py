@@ -1,12 +1,10 @@
 #!/usr/bin/python
 from pyhydrophone.hydrophone import Hydrophone
-
-import os
 from datetime import datetime
 
 
 class Porpoise(Hydrophone):
-    def __init__(self, name, model, serial_number, sensitivity, preamp_gain, Vpp, string_format="%Y%m%dT%H%M%S",
+    def __init__(self, name, model, serial_number, sensitivity, preamp_gain, Vpp, string_format="%Y_%m_%d_%H_%M_%S_%f%z",
                  calibration_file=None, **kwargs):
         """
         Init an instance of Porpoise
@@ -43,26 +41,24 @@ class Porpoise(Hydrophone):
             File name (not path) of the file
         """
         name = file_name.split('.')
-        date_string = name[1]
+        date_string = name[0]
         date = super().get_name_datetime(date_string)
         return date
 
-
-
-    def get_new_name(self, filename, new_date):
-        """
-        Replace the datetime with the appropriate one
-
-        Parameters
-        ----------
-        filename : string
-            File name (not path) of the file
-        new_date : datetime object
-            New datetime to be replaced in the filename
-        """
-        old_date = self.get_name_datetime(filename)
-        old_date_name = datetime.strftime(old_date, "%Y%m%dT%H%M%S")
-        new_date_name = datetime.strftime(new_date, "%Y%m%dT%H%M%S")
-        new_filename = filename.replace(old_date_name, new_date_name)
-
-        return new_filename
+    # def get_new_name(self, filename, new_date):
+    #     """
+    #     Replace the datetime with the appropriate one
+    #
+    #     Parameters
+    #     ----------
+    #     filename : string
+    #         File name (not path) of the file
+    #     new_date : datetime object
+    #         New datetime to be replaced in the filename
+    #     """
+    #     old_date = self.get_name_datetime(filename)
+    #     old_date_name = datetime.strftime(old_date, "%Y%m%dT%H%M%S")
+    #     new_date_name = datetime.strftime(new_date, "%Y%m%dT%H%M%S")
+    #     new_filename = filename.replace(old_date_name, new_date_name)
+    #
+    #     return new_filename
