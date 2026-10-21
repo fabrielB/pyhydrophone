@@ -7,3 +7,4 @@ from pyhydrophone.rtsys import RTSys
 from pyhydrophone.ears import EARs
 from pyhydrophone.icListen import icListen
 from pyhydrophone.uaural import uAural
+from pyhydrophone.porpoise import Porpoise
